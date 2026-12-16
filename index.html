@@ -35,7 +35,6 @@
     };
   </script>
   <style>
-    /* Sanfte Scrollbars und Übergänge */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -63,7 +62,6 @@
         transform: translateY(0);
       }
     }
-    /* Gepunkteter Hintergrund für den visuellen Flowchart-Canvas */
     .flowchart-canvas-bg {
       background-image: radial-gradient(rgba(148, 163, 184, 0.32) 1.2px, transparent 1.2px);
       background-size: 20px 20px;
@@ -75,15 +73,12 @@
 </head>
 <body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
 
-  <!-- Kopfbereich / Navigation (inspiriert von vegantoolkit.com & They Are Someone) -->
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Logo & Titel -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 flex items-center justify-center shadow-sm">
-              <!-- Stand of Justice / Shield Icon -->
               <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
@@ -97,7 +92,6 @@
             </div>
           </div>
 
-          <!-- Mobile Controls -->
           <div class="flex items-center gap-1.5 lg:hidden">
             <button id="btn-principles-mobile" class="px-2.5 py-2 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100">
               Haltung
@@ -109,9 +103,7 @@
           </div>
         </div>
 
-        <!-- Steuerungsleiste: Flowchart-Tabs, Ansicht, Prinzipien, Theme -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Flowchart Tabs (Die 3 Gesprächspfade von They Are Someone) -->
           <div class="inline-flex flex-wrap rounded-xl bg-zinc-100 dark:bg-zinc-800 p-1 border border-zinc-200 dark:border-zinc-700" role="tablist">
             <button data-topic="tierausbeuter" class="topic-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-sm">
               1. Tierausbeuter (10 Schritte)
@@ -124,7 +116,6 @@
             </button>
           </div>
 
-          <!-- View Toggle: Gesprächs-Modus vs. Gesamt-Flowchart -->
           <div class="inline-flex rounded-xl bg-zinc-100 dark:bg-zinc-800 p-1 border border-zinc-200 dark:border-zinc-700" role="group">
             <button id="view-step-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-white dark:bg-zinc-700 text-brand-600 dark:text-brand-400 shadow-sm">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
@@ -136,13 +127,11 @@
             </button>
           </div>
 
-          <!-- Kernprinzipien & Haltung Button -->
           <button id="btn-principles-desktop" class="hidden lg:inline-flex px-3 py-2 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-100 transition items-center gap-1.5">
             <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Prinzipien &amp; Haltung</span>
           </button>
 
-          <!-- Desktop Dark Mode Toggle -->
           <button id="btn-theme-desktop" title="Hell-/Dunkelmodus umschalten" class="hidden lg:flex p-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition">
             <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
             <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -152,11 +141,8 @@
     </div>
   </header>
 
-  <!-- Sub-Header: Zurück/Reset, Gesprächspfad (Breadcrumbs) & Volltextsuche -->
   <div class="bg-white dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-      
-      <!-- Navigation Controls & Breadcrumbs -->
       <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
         <button id="btn-back" disabled class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-zinc-50 dark:hover:bg-zinc-700 transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
@@ -167,7 +153,6 @@
           Neustart
         </button>
 
-        <!-- 3-Strikes Anzeige -->
         <div id="strikes-indicator" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200" title="3-Strikes-Regel: Bei der 3. Ablehnung wird das Gespräch beendet">
           <span>Strikes:</span>
           <span id="strike-dots" class="inline-flex items-center gap-1">
@@ -180,13 +165,9 @@
 
         <div class="h-4 w-px bg-zinc-200 dark:bg-zinc-700 mx-1 shrink-0"></div>
 
-        <!-- Gesprächspfad Breadcrumbs -->
-        <nav id="breadcrumbs" aria-label="Gesprächsverlauf" class="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
-          <!-- Wird per JS befüllt -->
-        </nav>
+        <nav id="breadcrumbs" aria-label="Gesprächsverlauf" class="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400 whitespace-nowrap"></nav>
       </div>
 
-      <!-- Schnellsuche über alle Flowcharts, Fragen, Ziele, Clarify & Einwände -->
       <div class="relative w-full lg:w-80">
         <div class="relative">
           <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -195,21 +176,13 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
-        <!-- Suchergebnisse Dropdown -->
-        <div id="search-results" class="hidden absolute right-0 mt-1.5 w-full sm:w-[26rem] max-h-96 overflow-y-auto rounded-2xl bg-white dark:bg-zinc-800 shadow-2xl border border-zinc-200 dark:border-zinc-700 z-40 divide-y divide-zinc-100 dark:divide-zinc-700/60">
-        </div>
+        <div id="search-results" class="hidden absolute right-0 mt-1.5 w-full sm:w-[26rem] max-h-96 overflow-y-auto rounded-2xl bg-white dark:bg-zinc-800 shadow-2xl border border-zinc-200 dark:border-zinc-700 z-40 divide-y divide-zinc-100 dark:divide-zinc-700/60"></div>
       </div>
-
     </div>
   </div>
 
-  <!-- Hauptbereich -->
   <main class="flex-grow flex flex-col">
-
-    <!-- ANSICHT 1: INTERAKTIVER GESPRÄCHS-MODUS (Step-by-Step wie vegantoolkit.com) -->
     <section id="step-view-container" class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-grow">
-      
-      <!-- Flowchart-Info & Fortschrittsbalken -->
       <div class="mb-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl px-4 py-3.5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
           <div>
@@ -218,16 +191,12 @@
           </div>
           <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shrink-0 self-start sm:self-center" id="node-counter">Schritt 1</span>
         </div>
-        <!-- Fortschrittsbalken -->
         <div class="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden">
           <div id="progress-bar" class="h-full bg-brand-600 transition-all duration-300 rounded-full" style="width: 10%;"></div>
         </div>
       </div>
 
-      <!-- Aktuelle Knoten-Karte -->
       <div id="active-node-card" class="node-fade-in bg-white dark:bg-zinc-900 rounded-3xl shadow-sm border border-zinc-200 dark:border-zinc-800 overflow-hidden">
-        
-        <!-- Oberer Bereich: Die Hauptfrage des Aktivisten -->
         <div class="p-6 sm:p-8 border-b border-zinc-100 dark:border-zinc-800 bg-zinc-900 text-white dark:bg-zinc-950">
           <div class="flex items-center justify-between gap-2 mb-3">
             <span id="node-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-brand-600 text-white">
@@ -245,10 +214,7 @@
           </h2>
         </div>
 
-        <!-- Mittlerer Bereich: GOAL (Ziel) & CLARIFY (Verdeutlichung) -->
         <div class="p-6 sm:p-8 space-y-5">
-
-          <!-- STRIKE-HINWEISBANNER (erscheint, wenn Strikes > 0 sind) -->
           <div id="strike-alert-box" class="hidden rounded-2xl bg-red-50 dark:bg-red-950/35 border border-red-200 dark:border-red-800/60 p-4">
             <div class="flex items-start gap-3">
               <div class="shrink-0 w-7 h-7 rounded-lg bg-red-600 text-white flex items-center justify-center font-extrabold text-xs">
@@ -260,8 +226,7 @@
               </div>
             </div>
           </div>
-          
-          <!-- GOAL (Ziel) -->
+
           <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/40 p-4 sm:p-5">
             <div class="flex items-start gap-3.5">
               <div class="shrink-0 w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center font-extrabold text-xs shadow-sm">
@@ -276,7 +241,6 @@
             </div>
           </div>
 
-          <!-- CLARIFY (Verdeutlichung) -->
           <div class="rounded-2xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/90 dark:border-zinc-700/70 p-4 sm:p-5">
             <div class="flex items-start gap-3.5">
               <div class="shrink-0 w-8 h-8 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 flex items-center justify-center font-extrabold text-xs shadow-sm">
@@ -291,7 +255,6 @@
             </div>
           </div>
 
-          <!-- SPEZIALBEREICH FÜR SCHRITT 6: INTERAKTIVE EINWAND-KARTEN (TAS-PERSPEKTIVWECHSEL) -->
           <div id="objections-panel" class="hidden pt-2">
             <div class="border-t border-zinc-200 dark:border-zinc-800 pt-5">
               <div class="flex items-center justify-between mb-3">
@@ -300,10 +263,7 @@
                   Typische Einwände &amp; Ausreden (Antippen für TAS-Perspektivwechsel)
                 </h3>
               </div>
-              <div id="objections-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <!-- Einwand-Buttons werden dynamisch gerendert -->
-              </div>
-              <!-- Ausgewählte Einwand-Antwort -->
+              <div id="objections-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
               <div id="objection-response-box" class="hidden mt-3.5 p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800/60">
                 <p class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-400 mb-1" id="objection-selected-title"></p>
                 <p class="text-sm text-zinc-800 dark:text-zinc-100 leading-relaxed mb-2" id="objection-selected-answer"></p>
@@ -311,10 +271,8 @@
               </div>
             </div>
           </div>
-
         </div>
 
-        <!-- Unterer Bereich: Nächste Verzweigungen / Reaktionen des Gegenübers -->
         <div class="px-6 sm:px-8 py-6 bg-zinc-50 dark:bg-zinc-950/60 border-t border-zinc-200 dark:border-zinc-800">
           <div class="flex items-center justify-between mb-3.5">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -323,28 +281,19 @@
             <span class="text-xs font-medium text-zinc-400" id="branch-count-label"></span>
           </div>
 
-          <div id="node-branches" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Buttons werden dynamisch gerendert -->
-          </div>
+          <div id="node-branches" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </div>
       </div>
 
-      <!-- Schnellübersicht aller Schritte im aktuellen Flowchart -->
       <div class="mt-8">
         <div class="flex items-center justify-between mb-3">
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Alle Stufen in diesem Flowchart (Direktsprung)</h4>
         </div>
-        <div id="quick-jump-pills" class="flex flex-wrap gap-2">
-          <!-- Pills werden per JS gerendert -->
-        </div>
+        <div id="quick-jump-pills" class="flex flex-wrap gap-2"></div>
       </div>
-
     </section>
 
-    <!-- ANSICHT 2: VISUELLE FLOWCHART-KARTE (Gesamtübersicht aller Stufen & Verzweigungen) -->
     <section id="tree-view-container" class="hidden flex-grow flex flex-col relative overflow-hidden">
-      
-      <!-- Toolbar der Flowchart-Karte -->
       <div class="bg-white/95 dark:bg-zinc-900/95 border-b border-zinc-200 dark:border-zinc-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 z-20">
         <div class="flex items-center gap-3 text-xs text-zinc-600 dark:text-zinc-300">
           <span class="inline-flex items-center gap-1.5 font-semibold">
@@ -364,10 +313,8 @@
         </div>
       </div>
 
-      <!-- Scroll- & Zoombarer Flowchart Canvas -->
       <div id="flowchart-scroll-area" class="flex-grow overflow-auto flowchart-canvas-bg p-6 sm:p-10 relative cursor-grab active:cursor-grabbing" style="min-height: 640px; touch-action: pan-x pan-y pinch-zoom;">
         <div id="flowchart-stage" class="relative origin-top-left transition-transform duration-150" style="width: 1450px; height: 1550px;">
-          <!-- SVG Verbindungslinien -->
           <svg id="flowchart-svg" class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="arrow-default" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
@@ -380,15 +327,12 @@
             <g id="flowchart-edges"></g>
           </svg>
 
-          <!-- Knoten-Karten Container -->
           <div id="flowchart-nodes" class="relative w-full h-full"></div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- MODAL: KERNPRINZIPIEN & HALTUNG VON THEY ARE SOMEONE -->
   <div id="principles-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-sm">
     <div class="bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-zinc-200 dark:border-zinc-800 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-900 text-white">
@@ -402,7 +346,6 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-6">
-        <!-- Die 3 Kernprinzipien -->
         <div>
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400 mb-3">Die 3 Kernprinzipien</h4>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -427,7 +370,6 @@
           </div>
         </div>
 
-        <!-- Outreach Regeln -->
         <div class="rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/40 p-5">
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400 mb-2.5">
             Outreach-Regeln: „Konzentriere dich auf das, was du beeinflussen kannst“
@@ -461,20 +403,15 @@
     </div>
   </div>
 
-  <!-- Toast Benachrichtigung -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-bold px-4 py-3 rounded-xl shadow-lg">
     Kopiert!
   </div>
 
-  <!-- Footer -->
   <footer class="border-t border-zinc-200 dark:border-zinc-800 py-4 px-4 text-center text-xs text-zinc-400 dark:text-zinc-500">
     They Are Someone – Interaktives Outreach-Flowchart Toolkit (basierend auf theyaresomeone.org/de/learn)
   </footer>
 
   <script>
-    /**
-     * TYPISCHE EINWÄNDE FÜR SCHRITT 6 (Perspektivwechsel ins Opfer nach They Are Someone)
-     */
     const STEP6_OBJECTIONS = [
       {
         id: "geschmack",
@@ -511,13 +448,57 @@
         title: "„Als Einzelner ändere ich doch sowieso nichts“",
         answer: "Für jedes einzelne Individuum, das deinetwegen nicht gezüchtet, eingesperrt und getötet wird, ändert es alles – nämlich sein gesamtes Leben. Und jede gesellschaftliche Veränderung beginnt mit der Entscheidung Einzelner.",
         flip: "Perspektivwechsel: „Wenn du eines der Opfer wärst – wäre es dir egal, ob dich wenigstens eine einzige Person nicht mehr ausbeutet?“"
+      },
+      {
+        id: "bio_regional",
+        title: "„Ich kaufe doch Bio / regionale / artgerechte Haltung“",
+        answer: "Auch auf einem Bio-Hof oder in einer ‚artgerechteren‘ Haltung werden fühlende Individuen gegen ihren Willen gezüchtet, als Eigentum behandelt, in ihrer Freiheit beschnitten und am Ende getötet, obwohl es dafür keinerlei Notwendigkeit gibt. Ein kürzeres oder etwas weniger beengtes Leben ist immer noch eine Ausbeutung, kein Schutz des Opfers.",
+        flip: "Perspektivwechsel: „Wenn dich jemand auf einem ‚Bio-Hof‘ aufziehen und dann trotzdem töten wollte, weil es dort etwas netter zuging – wäre das für dich eine gerechte Behandlung?“"
+      },
+      {
+        id: "zu_teuer",
+        title: "„Es ist doch viel zu teuer, sich vegan zu ernähren“",
+        answer: "Grundnahrungsmittel wie Hülsenfrüchte, Reis, Haferflocken, Kartoffeln, Nudeln und saisonales Gemüse gehören zu den günstigsten Lebensmitteln überhaupt. Vor allem aber rechtfertigt der Preis niemals, einem anderen fühlenden Wesen Freiheit und Leben zu nehmen.",
+        flip: "Perspektivwechsel: „Wenn es für jemanden günstiger wäre, dich auszubeuten als einen anderen Weg zu wählen – wäre das für dich ein guter Grund, dein Leben herzugeben?“"
+      },
+      {
+        id: "zu_schwer",
+        title: "„Ich könnte das niemals / das ist mir zu schwer im Alltag“",
+        answer: "Es wirkt am Anfang oft größer, als es ist, sobald man die eigenen Routinen einmal umstellt. Außerdem wird eine Handlung nicht dadurch gerecht, dass es sich für dich ungewohnt anfühlt, auf Ausbeutung zu verzichten.",
+        flip: "Perspektivwechsel: „Wenn du derjenige wärst, der eingesperrt ist – würdest du akzeptieren, dass dir niemand hilft, weil es für andere ‚zu schwer‘ wirkt, ihre Gewohnheiten zu ändern?“"
+      },
+      {
+        id: "milch_eier",
+        title: "„Milch und Eier sind doch ohne Töten / ‚vegetarisch‘ reicht doch“",
+        answer: "Auch in der Milch- und Eierindustrie werden Tiere als Produktionsmittel benutzt, künstlich besamt, von ihren Kindern getrennt und getötet, sobald ihre Leistung nachlässt – und männliche Küken oder Kälber werden gar nicht erst für Milch oder Eier gebraucht. Solange fühlende Wesen für Produkte benutzt und getötet werden, findet Ausbeutung statt.",
+        flip: "Perspektivwechsel: „Wenn man dir dein Kind wegnähme und dich wegschaffte, sobald du nicht mehr ‚nutzbar‘ bist – würdest du das als friedlich oder gerecht empfinden?“"
+      },
+      {
+        id: "tradition_kultur",
+        title: "„Tradition / Kultur / Religion schreibt das so vor“",
+        answer: "Traditionen und Kulturen sind von Menschen gemacht und haben sich schon oft verändert, wenn Menschen erkannt haben, dass etwas ungerecht ist. Keine Tradition steht über dem Recht eines fühlenden Individuums, nicht ausgebeutet zu werden.",
+        flip: "Perspektivwechsel: „Wenn eine Tradition vorschreiben würde, dass jemand wie du für andere leiden und sterben muss – würdest du sagen, dass das dann in Ordnung ist?“"
+      },
+      {
+        id: "schon_immer",
+        title: "„Tiere sind doch zum Essen / Nutzen da – das war schon immer so“",
+        answer: "Dass etwas ‚schon immer so war‘, macht es nicht richtig – sonst hätte es nie Abschaffung von Sklaverei oder andere Fortschritte gegeben. Ein Tier ist kein Werkzeug, sondern ein eigenes Individuum mit eigenen Interessen an seinem Leben.",
+        flip: "Perspektivwechsel: „Wenn jemand behauptet, du seist ‚zum Benutzen da‘, weil das schon immer so gemacht wurde – würdest du das als Tatsache akzeptieren?“"
+      },
+      {
+        id: "weniger_fleisch",
+        title: "„Ich hab eh schon wenig Fleisch gegessen / mache schon Abstriche“",
+        answer: "Weniger auszubeuten ist zwar ein Unterschied für das einzelne Tier, das verschont bleibt, aber die Ausbeutung an sich bleibt bestehen, solange überhaupt noch Tiere als Ware genutzt werden. Unser Ziel ist Gerechtigkeit für alle Opfer, nicht nur ein Rabatt auf Ungerechtigkeit.",
+        flip: "Perspektivwechsel: „Wenn jemand dich nur an jedem zweiten Tag einsperren und verletzen würde – würdest du sagen, dass das Problem damit gelöst ist?“"
+      },
+      {
+        id: "haustier",
+        title: "„Ich mag Tiere ja – ich hab doch ein Haustier“",
+        answer: "Zuneigung zu einem bestimmten Tier zeigt, dass du Mitgefühl und Bindung kennst – genau diese Fähigkeit lässt sich auch auf die Tiere ausweiten, die auf dem Teller oder in der Kleidung landen. Einem Hund oder einer Katze Gutes zu tun, macht die Ausbeutung anderer Tiere nicht ungeschehen.",
+        flip: "Perspektivwechsel: „Wenn jemand dein Haustier lieben würde, aber gleichzeitig andere Tiere genauso einsperren und töten ließe – würdest du sagen, das passt zusammen?“"
       }
     ];
 
-    /**
-     * DIE 3 ORIGINALEN FLOWCHARTS VON THEY ARE SOMEONE (theyaresomeone.org/de/learn)
-     * Inkl. 3-Strikes-System ab Stufe 2 bei komplett ablehnenden Haltungen
-     */
     const TAS_FLOWCHARTS = {
       tierausbeuter: {
         title: "Flowchart 1: Gespräche mit Tierausbeutern",
@@ -761,7 +742,6 @@
           }
         }
       },
-
       vegane_menschen: {
         title: "Flowchart 2: Gespräche mit veganen Menschen",
         description: "Vom persönlichen Lebensstil zur aktiven Gerechtigkeitsbewegung: Vegane Menschen motivieren, die Opfer jetzt gemeinsam zu verteidigen.",
@@ -829,7 +809,6 @@
           }
         }
       },
-
       nach_stand: {
         title: "Flowchart 3: Nach dem ersten Stand",
         description: "Nachbereitung und Onboarding neuer Aktiver: Wertschätzung geben, die passende Aktionsform finden und die Dringlichkeit verankern.",
@@ -877,12 +856,11 @@
       }
     };
 
-    // App-Zustand
     let state = {
       topicKey: 'tierausbeuter',
       currentNodeId: 's1',
       history: ['s1'],
-      viewMode: 'step', // 'step' | 'tree'
+      viewMode: 'step',
       zoom: 1,
       selectedObjectionId: null,
       strikes: 0,
@@ -893,7 +871,6 @@
       return TAS_FLOWCHARTS[state.topicKey];
     }
 
-    // DOM-Referenzen
     const elViewStepBtn = document.getElementById('view-step-btn');
     const elViewTreeBtn = document.getElementById('view-tree-btn');
     const elStepContainer = document.getElementById('step-view-container');
@@ -978,7 +955,6 @@
       renderAll();
     }
 
-    // Themenwechsel zwischen den 3 TAS-Flowcharts
     function switchTopic(topicKey, customStartNodeId = null) {
       if (!TAS_FLOWCHARTS[topicKey]) return;
       state.topicKey = topicKey;
@@ -989,7 +965,6 @@
       state.strikes = 0;
       state.activeStrikeFollowUp = null;
 
-      // Tab-Styling aktualisieren
       document.querySelectorAll('.topic-tab-btn').forEach(btn => {
         const isSelected = btn.dataset.topic === topicKey;
         btn.className = isSelected
@@ -1000,7 +975,6 @@
       renderAll();
     }
 
-    // Navigation zu einem Knoten (inkl. Cross-Flowchart-Sprünge)
     function navigateToNode(targetId, addToHistory = true, resetStrikes = false) {
       if (resetStrikes) {
         state.strikes = 0;
@@ -1127,7 +1101,6 @@
       elNodeGoal.textContent = node.goal;
       elNodeClarify.textContent = node.clarify;
 
-      // Einwand-Panel in Stufe 6 ein-/ausblenden
       if (node.hasObjections) {
         elObjectionsPanel.classList.remove('hidden');
         renderObjectionsPanel();
@@ -1135,7 +1108,6 @@
         elObjectionsPanel.classList.add('hidden');
       }
 
-      // Verzweigungen rendern
       elNodeBranches.innerHTML = '';
       const branches = node.branches || [];
       elBranchCountLabel.textContent = `${branches.length} ${branches.length === 1 ? 'Option' : 'Optionen'}`;
@@ -1230,7 +1202,6 @@
       });
     }
 
-    // VISUELLE FLOWCHART-KARTE RENDERN
     function renderVisualFlowchart(chart) {
       const nodesContainer = document.getElementById('flowchart-nodes');
       const edgesGroup = document.getElementById('flowchart-edges');
@@ -1257,7 +1228,6 @@
       const svgEl = document.getElementById('flowchart-svg');
       svgEl.setAttribute('viewBox', `0 0 ${maxX} ${maxY}`);
 
-      // Kanten zeichnen
       nodes.forEach(sourceNode => {
         (sourceNode.branches || []).forEach(branch => {
           if (branch.strike || !branch.targetId) return;
@@ -1288,7 +1258,6 @@
         });
       });
 
-      // Knoten-Karten zeichnen
       nodes.forEach(node => {
         const isCurrent = node.id === state.currentNodeId;
         const isVisited = state.history.includes(node.id);
@@ -1344,7 +1313,6 @@
       }
     }
 
-    // Globale Volltextsuche über alle 3 Flowcharts und alle Einwände
     function handleSearch(query) {
       const q = query.trim().toLowerCase();
       if (!q) {
@@ -1356,7 +1324,6 @@
       elSearchClear.classList.remove('hidden');
       const results = [];
 
-      // Durchsuche alle 3 Flowcharts
       Object.entries(TAS_FLOWCHARTS).forEach(([tKey, chart]) => {
         Object.values(chart.nodes).forEach(node => {
           if (
@@ -1377,7 +1344,6 @@
         });
       });
 
-      // Durchsuche Einwände aus Stufe 6
       STEP6_OBJECTIONS.forEach(obj => {
         if (
           obj.title.toLowerCase().includes(q) ||
@@ -1442,7 +1408,11 @@
       const node = chart.nodes[state.currentNodeId];
       if (!node) return;
 
-      const formatted = `[${chart.title} – ${node.stepLabel}]\nFrage: ${node.question}\n\nGoal: ${node.goal}\nClarify: ${node.clarify}`;
+      const formatted = `[${chart.title} – ${node.stepLabel}]
+Frage: ${node.question}
+
+Goal: ${node.goal}
+Clarify: ${node.clarify}`;
 
       const tempArea = document.createElement('textarea');
       tempArea.value = formatted;
@@ -1487,26 +1457,21 @@
       document.getElementById('btn-theme-desktop').addEventListener('click', toggleDarkMode);
       document.getElementById('btn-theme-mobile').addEventListener('click', toggleDarkMode);
 
-      // Flowchart Tabs
       document.querySelectorAll('.topic-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTopic(btn.dataset.topic));
       });
 
-      // View Toggle
       elViewStepBtn.addEventListener('click', () => switchViewMode('step'));
       elViewTreeBtn.addEventListener('click', () => switchViewMode('tree'));
 
-      // Back & Reset
       elBtnBack.addEventListener('click', goBack);
       elBtnReset.addEventListener('click', () => {
         resetFlow();
         showToast('Gespräch auf Stufe 1 zurückgesetzt.');
       });
 
-      // Copy
       document.getElementById('btn-copy-node').addEventListener('click', copyCurrentNodeText);
 
-      // Search
       elSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
       elSearchClear.addEventListener('click', () => {
         elSearchInput.value = '';
@@ -1518,7 +1483,6 @@
         }
       });
 
-      // Zoom
       document.getElementById('zoom-in').addEventListener('click', () => updateZoom(state.zoom + 0.15));
       document.getElementById('zoom-out').addEventListener('click', () => updateZoom(state.zoom - 0.15));
       document.getElementById('zoom-reset').addEventListener('click', () => {
@@ -1527,7 +1491,6 @@
         scrollArea.scrollTo({ left: 150, top: 0, behavior: 'smooth' });
       });
 
-      // Drag-to-Scroll auf dem Flowchart-Canvas
       const scrollArea = document.getElementById('flowchart-scroll-area');
       let isDown = false;
       let startX, startY, scrollLeft, scrollTop;
@@ -1551,7 +1514,6 @@
         scrollArea.scrollTop = scrollTop - (y - startY);
       });
 
-      // Modal: Kernprinzipien & Haltung
       const principlesModal = document.getElementById('principles-modal');
       const openPrinciples = () => principlesModal.classList.remove('hidden');
       const closePrinciples = () => principlesModal.classList.add('hidden');
@@ -1561,7 +1523,6 @@
       document.getElementById('btn-close-principles').addEventListener('click', closePrinciples);
       document.getElementById('btn-ok-principles').addEventListener('click', closePrinciples);
 
-      // Initiales Rendering
       renderAll();
     });
   </script>
