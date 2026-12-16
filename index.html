@@ -2,7 +2,7 @@
 <html lang="de" class="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>They Are Someone – Interaktives Outreach-Toolkit &amp; Flowchart</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,6 +167,17 @@
           Neustart
         </button>
 
+        <!-- 3-Strikes Anzeige -->
+        <div id="strikes-indicator" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200" title="3-Strikes-Regel: Bei der 3. Ablehnung wird das Gespräch beendet">
+          <span>Strikes:</span>
+          <span id="strike-dots" class="inline-flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600"></span>
+          </span>
+          <span id="strike-text" class="text-[11px] text-zinc-500 dark:text-zinc-400">0/3</span>
+        </div>
+
         <div class="h-4 w-px bg-zinc-200 dark:bg-zinc-700 mx-1 shrink-0"></div>
 
         <!-- Gesprächspfad Breadcrumbs -->
@@ -236,6 +247,19 @@
 
         <!-- Mittlerer Bereich: GOAL (Ziel) & CLARIFY (Verdeutlichung) -->
         <div class="p-6 sm:p-8 space-y-5">
+
+          <!-- STRIKE-HINWEISBANNER (erscheint, wenn Strikes > 0 sind) -->
+          <div id="strike-alert-box" class="hidden rounded-2xl bg-red-50 dark:bg-red-950/35 border border-red-200 dark:border-red-800/60 p-4">
+            <div class="flex items-start gap-3">
+              <div class="shrink-0 w-7 h-7 rounded-lg bg-red-600 text-white flex items-center justify-center font-extrabold text-xs">
+                !
+              </div>
+              <div class="text-xs sm:text-sm text-red-900 dark:text-red-200">
+                <p class="font-extrabold uppercase tracking-wider text-[11px] text-red-700 dark:text-red-300 mb-0.5" id="strike-alert-title">3-Strikes-Regel aktiv</p>
+                <p id="strike-alert-text" class="leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
           
           <!-- GOAL (Ziel) -->
           <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/40 p-4 sm:p-5">
@@ -341,7 +365,7 @@
       </div>
 
       <!-- Scroll- & Zoombarer Flowchart Canvas -->
-      <div id="flowchart-scroll-area" class="flex-grow overflow-auto flowchart-canvas-bg p-6 sm:p-10 relative cursor-grab active:cursor-grabbing" style="min-height: 640px;">
+      <div id="flowchart-scroll-area" class="flex-grow overflow-auto flowchart-canvas-bg p-6 sm:p-10 relative cursor-grab active:cursor-grabbing" style="min-height: 640px; touch-action: pan-x pan-y pinch-zoom;">
         <div id="flowchart-stage" class="relative origin-top-left transition-transform duration-150" style="width: 1450px; height: 1550px;">
           <!-- SVG Verbindungslinien -->
           <svg id="flowchart-svg" class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
@@ -411,7 +435,7 @@
           <ul class="space-y-2 text-xs sm:text-sm text-zinc-700 dark:text-zinc-200">
             <li class="flex items-start gap-2">
               <span class="font-bold text-brand-600">•</span>
-              <span><strong>Erreichbarkeit prüfen:</strong> Verschwende keine Energie an Menschen, die nur streiten, trollen oder provozieren wollen. Beende das Gespräch freundlich und wende dich erreichbaren Menschen zu.</span>
+              <span><strong>Erreichbarkeit prüfen &amp; 3-Strikes-Regel:</strong> Verschwende keine Energie an Menschen, die nur streiten, trollen oder die notwendige Grundlage kategorisch ablehnen. Nach dem 3. Strike ist die Person raus – beende das Gespräch freundlich und wende dich erreichbaren Menschen zu.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="font-bold text-brand-600">•</span>
@@ -492,6 +516,7 @@
 
     /**
      * DIE 3 ORIGINALEN FLOWCHARTS VON THEY ARE SOMEONE (theyaresomeone.org/de/learn)
+     * Inkl. 3-Strikes-System ab Stufe 2 bei komplett ablehnenden Haltungen
      */
     const TAS_FLOWCHARTS = {
       tierausbeuter: {
@@ -528,14 +553,14 @@
           },
           nicht_erreichbar: {
             id: "nicht_erreichbar",
-            stepLabel: "Outreach-Check",
-            shortTitle: "Nicht erreichbar",
-            question: "„Es wirkt so, als wärst du gerade nicht offen für ein ernsthaftes Gespräch über dieses Thema. Ich wünsche dir noch einen schönen Tag.“",
-            goal: "Konzentriere dich auf das, was du beeinflussen kannst. Verschwende keine wertvolle Stand-Zeit an Menschen, die nur streiten oder spotten wollen.",
+            stepLabel: "Gespräch beendet",
+            shortTitle: "Gespräch beendet (Raus)",
+            question: "„Es wirkt so, als kämen wir hier an diesem Punkt nicht auf eine gemeinsame Grundlage oder du bist gerade nicht offen dafür. Ich wünsche dir noch einen guten Tag.“",
+            goal: "Konzentriere dich auf das, was du beeinflussen kannst. Nach 3 Ablehnungen ist die Person raus – beende das Gespräch klar und freundlich.",
             clarify: "Bleibe ruhig, freundlich und souverän. Wende dich sofort der nächsten erreichbaren Person am Stand zu.",
             x: 980, y: 210,
             branches: [
-              { label: "Neues Gespräch mit nächster Person starten (Stufe 1)", targetId: "s1" }
+              { label: "Neues Gespräch mit nächster Person starten (Stufe 1)", targetId: "s1", resetStrikes: true }
             ]
           },
           s2: {
@@ -547,8 +572,13 @@
             clarify: "Genau wie wir haben auch sie eigene Erfahrungen, einzigartige Persönlichkeitsmerkmale, Freude, Angst und Gefühle – sie sind Individuen (Jemand), keine Dinge (Etwas).",
             x: 560, y: 220,
             branches: [
-              { label: "„Ja, natürlich sind Tiere Jemand / fühlende Individuen.“", targetId: "s3" },
-              { label: "„Tiere sind aber nicht so intelligent wie Menschen.“", targetId: "s2_wert" }
+              { label: "„Ja, natürlich sind Tiere Jemand / fühlende Individuen.“", targetId: "s3", resetStrikes: true },
+              { label: "„Tiere sind aber nicht so intelligent wie Menschen.“", targetId: "s2_wert" },
+              {
+                label: "„Für mich sind Tiere Objekte / Etwas“ (Ablehnung / Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal nachhaken (Grundlage für das restliche Gespräch): „Wenn ein Tier Schmerz, Angst und Freude erlebt – ist es dann wirklich nur ein Ding wie ein Tisch oder ein Stein, oder fühlt da jemand?“"
+              }
             ]
           },
           s2_wert: {
@@ -560,7 +590,12 @@
             clarify: "Auch menschliche Babys oder Menschen mit geistiger Behinderung haben unterschiedliche kognitive Fähigkeiten – trotzdem sind sie Jemand und dürfen niemals wie Eigentum behandelt werden.",
             x: 160, y: 390,
             branches: [
-              { label: "„Stimmt, sie sind Jemand.“ → Weiter zu Stufe 3", targetId: "s3" }
+              { label: "„Stimmt, sie sind Jemand.“ → Weiter zu Stufe 3", targetId: "s3", resetStrikes: true },
+              {
+                label: "Bleibt komplett ablehnend / sieht Tiere weiter nur als Objekte (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal klarstellen: „Wenn Intelligenz entscheidet – was wäre dann mit einem Säugling oder jemandem mit geistiger Beeinträchtigung? Wäre das ein Grund, sie wie Eigentum zu behandeln?“"
+              }
             ]
           },
           s3: {
@@ -572,8 +607,13 @@
             clarify: "Die Ungerechtigkeit besteht darin, Anspruch auf den Körper eines anderen zu erheben und diesen als Eigentum zu erklären, das menschlichen Zwecken dient.",
             x: 560, y: 400,
             branches: [
-              { label: "„Ja, jemanden auszubeuten ist ungerecht.“", targetId: "s4" },
-              { label: "„Kommt darauf an, wie sie gehalten werden.“", targetId: "s3_haltung" }
+              { label: "„Ja, jemanden auszubeuten ist ungerecht.“", targetId: "s4", resetStrikes: true },
+              { label: "„Kommt darauf an, wie sie gehalten werden.“", targetId: "s3_haltung" },
+              {
+                label: "„Ausbeutung ist für mich völlig in Ordnung / gerecht“ (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal nachhaken: „Wenn jemand über deinen Körper verfügt und dich für seine eigenen Zwecke nutzt – würdest du das als gerecht empfinden?“"
+              }
             ]
           },
           s3_haltung: {
@@ -585,7 +625,12 @@
             clarify: "Jemanden gegen seinen Willen als Eigentum zu benutzen und über sein Leben zu verfügen, bleibt immer eine Ungerechtigkeit.",
             x: 980, y: 400,
             branches: [
-              { label: "„Stimmt, das ist ungerecht.“ → Weiter zu Stufe 4", targetId: "s4" }
+              { label: "„Stimmt, das ist ungerecht.“ → Weiter zu Stufe 4", targetId: "s4", resetStrikes: true },
+              {
+                label: "Bleibt komplett ablehnend / hält es weiter für gerecht (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal verdeutlichen: „Auch mit viel Platz bleibt es fremdbestimmt, wenn jemand anderes über Leben und Tod eines fühlenden Wesens entscheidet. Siehst du das wirklich als gerecht an?“"
+              }
             ]
           },
           s4: {
@@ -597,8 +642,13 @@
             clarify: "Diese Ungerechtigkeit hat zwei Seiten: die des Opfers und die des Täters. Wenn wir Tierprodukte kaufen oder nutzen, stehen wir auf der Seite der Ausbeuter. Auf wessen Seite solltest du stehen?",
             x: 560, y: 580,
             branches: [
-              { label: "„Ja, ich konsumiere noch tierische Produkte / nutze sie.“", targetId: "s5" },
-              { label: "„Ich lebe bereits vegan!“ → Wechsel zu Flowchart 2", targetId: "jump_vegan" }
+              { label: "„Ja, ich konsumiere noch tierische Produkte / nutze sie.“", targetId: "s5", resetStrikes: true },
+              { label: "„Ich lebe bereits vegan!“ → Wechsel zu Flowchart 2", targetId: "jump_vegan", resetStrikes: true },
+              {
+                label: "Blockt jede Verantwortung komplett ab / lehnt das Gespräch ab (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal nachfragen: „Wenn wir wissen, dass dafür ein Tier getötet wird – gehört der Kauf im Laden dann nicht mit dazu, oder wie siehst du deinen eigenen Anteil?“"
+              }
             ]
           },
           s5: {
@@ -610,7 +660,12 @@
             clarify: "Du hast bereits anerkannt, dass Tiere Jemand sind. Du solltest daher fähig sein, dich in ihre Lage hineinzuversetzen. Würdest du wollen, dass es sofort aufhört – oder erst ‚irgendwann schrittweise‘?",
             x: 560, y: 760,
             branches: [
-              { label: "„Sofort / So schnell wie möglich.“ → Weiter zu Stufe 6", targetId: "s6" }
+              { label: "„Sofort / So schnell wie möglich.“ → Weiter zu Stufe 6", targetId: "s6", resetStrikes: true },
+              {
+                label: "Lehnt jede Dringlichkeit ab / blockt ab (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal in die Opferrolle versetzen: „Wenn du dort eingesperrt wärst – würdest du dir wünschen, dass es sofort endet, oder wäre es dir egal?“"
+              }
             ]
           },
           s6: {
@@ -623,8 +678,13 @@
             hasObjections: true,
             x: 560, y: 940,
             branches: [
-              { label: "Alle Einwände geklärt / „Nein, nichts hindert mich.“ → Stufe 7", targetId: "s7" },
-              { label: "Person nennt eine Ausrede (siehe Einwand-Karten oben)", targetId: "s6" }
+              { label: "Alle Einwände geklärt / „Nein, nichts hindert mich.“ → Stufe 7", targetId: "s7", resetStrikes: true },
+              { label: "Person nennt eine Ausrede (siehe Einwand-Karten oben)", targetId: "s6" },
+              {
+                label: "Person lehnt jeglichen Perspektivwechsel strikt ab (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal nachhaken: „Wenn wir den Platz tauschen würden – wäre das, was du gerade sagst, für dich ein gerechter Grund, dich auszubeuten?“"
+              }
             ]
           },
           s7: {
@@ -636,7 +696,12 @@
             clarify: "Null oder mehr? Wenn jedes Tier Jemand ist, wäre selbst ein einziges Opfer eines zu viel.",
             x: 560, y: 1120,
             branches: [
-              { label: "„Null!“ → Weiter zu Stufe 8", targetId: "s8" }
+              { label: "„Null!“ → Weiter zu Stufe 8", targetId: "s8", resetStrikes: true },
+              {
+                label: "Lehnt ‚Null‘ strikt ab / will weiter ausbeuten (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal nachfragen: „Wenn jedes Tier ein eigenes Individuum ist – welches einzelne Tier sollte deiner Meinung nach noch für dich geopfert werden?“"
+              }
             ]
           },
           s8: {
@@ -648,8 +713,13 @@
             clarify: "Es bedeutet, ab sofort vegan zu leben und Tiere für keinen Zweck mehr auszubeuten. Wirst du dich dazu entscheiden, von jetzt an so zu leben? Handschlag darauf?",
             x: 560, y: 1300,
             branches: [
-              { label: "„Ja, ich entscheide mich ab jetzt dafür!“ (Handschlag) → Stufe 9", targetId: "s9" },
-              { label: "Person zögert noch beim Handschlag → Zurück zu Stufe 6", targetId: "s6" }
+              { label: "„Ja, ich entscheide mich ab jetzt dafür!“ (Handschlag) → Stufe 9", targetId: "s9", resetStrikes: true },
+              { label: "Person zögert noch beim Handschlag → Zurück zu Stufe 6", targetId: "s6" },
+              {
+                label: "Lehnt jede Konsequenz strikt ab / blockt ab (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal klären: „Wenn es für dich nicht in Frage kommt, die Ausbeutung zu beenden – was bedeutet das dann für deine Aussage vorhin, dass es ungerecht ist?“"
+              }
             ]
           },
           s9: {
@@ -661,8 +731,8 @@
             clarify: "Aufzuhören, selbst auszubeuten, ist das Minimum – aber für die Tiere ändert sich erst etwas, wenn wir sie aktiv verteidigen. Möchtest du diese Gelegenheit nutzen, die anderen Tiere mit uns zu verteidigen?",
             x: 560, y: 1480,
             branches: [
-              { label: "„Ja, ich möchte mitmachen / verteidigen!“ → Stufe 10", targetId: "s10" },
-              { label: "„Gerade nicht am Stand, aber ich nehme die Infos mit.“ → Stufe 10", targetId: "s10" }
+              { label: "„Ja, ich möchte mitmachen / verteidigen!“ → Stufe 10", targetId: "s10", resetStrikes: true },
+              { label: "„Gerade nicht am Stand, aber ich nehme die Infos mit.“ → Stufe 10", targetId: "s10", resetStrikes: true }
             ]
           },
           s10: {
@@ -674,7 +744,7 @@
             clarify: "Du verteidigst ab jetzt die Tiere. Möchtest du diese wichtige Entscheidung festhalten und noch ein Foto mit einem Schild machen?",
             x: 560, y: 1660,
             branches: [
-              { label: "Gespräch erfolgreich abgeschlossen – Neues Gespräch starten", targetId: "s1" }
+              { label: "Gespräch erfolgreich abgeschlossen – Neues Gespräch starten", targetId: "s1", resetStrikes: true }
             ]
           },
           jump_vegan: {
@@ -686,7 +756,7 @@
             clarify: "Klicke unten, um direkt in Flowchart 2 zu wechseln.",
             x: 980, y: 580,
             branches: [
-              { label: "Flowchart 2 öffnen: Gespräche mit veganen Menschen", targetId: "SWITCH_TO_VEGAN" }
+              { label: "Flowchart 2 öffnen: Gespräche mit veganen Menschen", targetId: "SWITCH_TO_VEGAN", resetStrikes: true }
             ]
           }
         }
@@ -706,7 +776,7 @@
             clarify: "Veganismus ist keine bloße Diät oder ein Lifestyle-Trend, sondern das ethische Prinzip, dass Menschen leben sollten, ohne andere Tiere auszubeuten.",
             x: 520, y: 60,
             branches: [
-              { label: "„Es geht um die Tiere / gegen Ausbeutung.“ → Weiter zu Stufe 2", targetId: "v2" },
+              { label: "„Es geht um die Tiere / gegen Ausbeutung.“ → Weiter zu Stufe 2", targetId: "v2", resetStrikes: true },
               { label: "„Für Umwelt / Gesundheit / persönlicher Lebensstil.“", targetId: "v1_clarify" }
             ]
           },
@@ -719,7 +789,12 @@
             clarify: "Ohne die Tiere gäbe es keinen Veganismus. Es ist eine Gerechtigkeitsfrage zwischen Tätern und Opfern.",
             x: 140, y: 260,
             branches: [
-              { label: "„Ja, absolut.“ → Weiter zu Stufe 2", targetId: "v2" }
+              { label: "„Ja, absolut.“ → Weiter zu Stufe 2", targetId: "v2", resetStrikes: true },
+              {
+                label: "Lehnt den Fokus auf die Tiere ab (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal klären: „Wenn die Rechte der Tiere nicht im Zentrum stehen – was macht Veganismus dann aus deiner Sicht aus?“"
+              }
             ]
           },
           v2: {
@@ -731,7 +806,12 @@
             clarify: "Wenn du gerade in ihrer Lage wärst – eingesperrt und kurz vor dem Schlachthof –, würdest du dir dann wünschen, dass dich jemand aktiv verteidigt, oder reicht es dir, wenn andere nur still für sich bleiben?",
             x: 520, y: 270,
             branches: [
-              { label: "„Ich würde mir wünschen, dass mich jemand verteidigt.“ → Stufe 3", targetId: "v3" }
+              { label: "„Ich würde mir wünschen, dass mich jemand verteidigt.“ → Stufe 3", targetId: "v3", resetStrikes: true },
+              {
+                label: "Lehnt Verteidigung / Gerechtigkeitsgedanken komplett ab (Strike)",
+                strike: true,
+                strikePrompt: "Noch einmal nachfragen: „Wenn du selbst in einer Tierfabrik sitzen würdest – würdest du dir nicht wünschen, dass sich jemand laut und aktiv für dich einsetzt?“"
+              }
             ]
           },
           v3: {
@@ -743,7 +823,7 @@
             clarify: "Willst du diese Gelegenheit nutzen und jetzt zusammen mit uns die anderen Tiere verteidigen?",
             x: 520, y: 490,
             branches: [
-              { label: "„Ja!“ → Jetzt gemeinsam am Stand verteidigen (weiter zu Flowchart 3)", targetId: "SWITCH_TO_AFTER_1" },
+              { label: "„Ja!“ → Jetzt gemeinsam am Stand verteidigen (weiter zu Flowchart 3)", targetId: "SWITCH_TO_AFTER_1", resetStrikes: true },
               { label: "„Nein / Ich bin unsicher wegen Straßenaktivismus…“", targetId: "SWITCH_TO_AFTER_2" }
             ]
           }
@@ -804,7 +884,9 @@
       history: ['s1'],
       viewMode: 'step', // 'step' | 'tree'
       zoom: 1,
-      selectedObjectionId: null
+      selectedObjectionId: null,
+      strikes: 0,
+      activeStrikeFollowUp: null
     };
 
     function getActiveFlowchart() {
@@ -820,6 +902,12 @@
     const elBtnBack = document.getElementById('btn-back');
     const elBtnReset = document.getElementById('btn-reset');
     const elBreadcrumbs = document.getElementById('breadcrumbs');
+
+    const elStrikeDots = document.getElementById('strike-dots');
+    const elStrikeText = document.getElementById('strike-text');
+    const elStrikeAlertBox = document.getElementById('strike-alert-box');
+    const elStrikeAlertTitle = document.getElementById('strike-alert-title');
+    const elStrikeAlertText = document.getElementById('strike-alert-text');
 
     const elSearchInput = document.getElementById('search-input');
     const elSearchClear = document.getElementById('search-clear');
@@ -852,6 +940,44 @@
       }, 2400);
     }
 
+    function renderStrikesUI() {
+      const dots = elStrikeDots.querySelectorAll('span');
+      dots.forEach((dot, idx) => {
+        if (idx < state.strikes) {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-red-600';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600';
+        }
+      });
+      elStrikeText.textContent = `${state.strikes}/3`;
+
+      if (state.strikes > 0 || state.activeStrikeFollowUp) {
+        elStrikeAlertBox.classList.remove('hidden');
+        const remaining = Math.max(0, 3 - state.strikes);
+        elStrikeAlertTitle.textContent = `Strike ${state.strikes} von 3 – ${remaining > 0 ? `${remaining} ${remaining === 1 ? 'Versuch' : 'Versuche'} übrig` : 'Person ist raus'}`;
+        elStrikeAlertText.textContent = state.activeStrikeFollowUp
+          ? state.activeStrikeFollowUp
+          : 'Die Person hat in dieser Stufe ablehnend reagiert. Gehe noch einmal ruhig darauf ein – beim 3. Strike wird das Gespräch beendet.';
+      } else {
+        elStrikeAlertBox.classList.add('hidden');
+      }
+    }
+
+    function handleStrikeBranch(branch) {
+      state.strikes += 1;
+
+      if (state.strikes >= 3) {
+        state.activeStrikeFollowUp = null;
+        showToast('3. Strike erreicht – Gespräch wird beendet.');
+        navigateToNode('nicht_erreichbar', true);
+        return;
+      }
+
+      state.activeStrikeFollowUp = branch.strikePrompt || 'Hake noch einmal ruhig nach und prüfe, ob die Person auf die Grundlage eingeht.';
+      showToast(`Strike ${state.strikes}/3 erfasst – noch einmal nachhaken.`);
+      renderAll();
+    }
+
     // Themenwechsel zwischen den 3 TAS-Flowcharts
     function switchTopic(topicKey, customStartNodeId = null) {
       if (!TAS_FLOWCHARTS[topicKey]) return;
@@ -860,6 +986,8 @@
       state.currentNodeId = startId;
       state.history = [startId];
       state.selectedObjectionId = null;
+      state.strikes = 0;
+      state.activeStrikeFollowUp = null;
 
       // Tab-Styling aktualisieren
       document.querySelectorAll('.topic-tab-btn').forEach(btn => {
@@ -873,7 +1001,14 @@
     }
 
     // Navigation zu einem Knoten (inkl. Cross-Flowchart-Sprünge)
-    function navigateToNode(targetId, addToHistory = true) {
+    function navigateToNode(targetId, addToHistory = true, resetStrikes = false) {
+      if (resetStrikes) {
+        state.strikes = 0;
+        state.activeStrikeFollowUp = null;
+      } else {
+        state.activeStrikeFollowUp = null;
+      }
+
       if (targetId === 'SWITCH_TO_VEGAN') {
         switchTopic('vegane_menschen', 'v1');
         showToast('Gewechselt zu Flowchart 2: Gespräche mit veganen Menschen');
@@ -916,6 +1051,7 @@
       state.history.pop();
       state.currentNodeId = state.history[state.history.length - 1];
       state.selectedObjectionId = null;
+      state.activeStrikeFollowUp = null;
       renderAll();
     }
 
@@ -924,6 +1060,8 @@
       state.currentNodeId = chart.rootId;
       state.history = [chart.rootId];
       state.selectedObjectionId = null;
+      state.strikes = 0;
+      state.activeStrikeFollowUp = null;
       renderAll();
     }
 
@@ -942,6 +1080,7 @@
 
       elBtnBack.disabled = state.history.length <= 1;
 
+      renderStrikesUI();
       renderBreadcrumbs(chart);
       renderStepCard(chart, currentNode);
       renderQuickPills(chart, currentNode.id);
@@ -1004,10 +1143,19 @@
       branches.forEach(branch => {
         const targetNode = chart.nodes[branch.targetId];
         const btn = document.createElement('button');
-        btn.className = 'group text-left p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-brand-600 dark:hover:border-brand-500 hover:shadow-md transition-all flex items-start justify-between gap-3';
+        const isStrike = Boolean(branch.strike);
+
+        btn.className = isStrike
+          ? 'group text-left p-4 rounded-2xl border border-red-200 dark:border-red-900/70 bg-red-50/60 dark:bg-red-950/25 hover:border-red-600 dark:hover:border-red-500 hover:shadow-md transition-all flex items-start justify-between gap-3'
+          : 'group text-left p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-brand-600 dark:hover:border-brand-500 hover:shadow-md transition-all flex items-start justify-between gap-3';
 
         let subtitle = '';
-        if (targetNode) {
+        if (isStrike) {
+          const nextStrikeNum = Math.min(3, state.strikes + 1);
+          subtitle = nextStrikeNum >= 3
+            ? '→ Strike 3/3: Gespräch beenden (Person ist raus)'
+            : `→ Strike ${nextStrikeNum}/3: Noch einmal nachhaken`;
+        } else if (targetNode) {
           subtitle = `→ ${targetNode.shortTitle}`;
         } else if (branch.targetId === 'SWITCH_TO_VEGAN') {
           subtitle = '→ Wechsel zu Flowchart 2 (Vegane Menschen)';
@@ -1021,17 +1169,23 @@
 
         btn.innerHTML = `
           <div>
-            <span class="block text-sm font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+            <span class="block text-sm font-bold ${isStrike ? 'text-red-900 dark:text-red-200 group-hover:text-red-600 dark:group-hover:text-red-400' : 'text-zinc-900 dark:text-zinc-100 group-hover:text-brand-600 dark:group-hover:text-brand-400'} transition">
               ${escapeHtml(branch.label)}
             </span>
-            ${subtitle ? `<span class="inline-block mt-1 text-[11px] font-semibold text-zinc-400 dark:text-zinc-500">${escapeHtml(subtitle)}</span>` : ''}
+            ${subtitle ? `<span class="inline-block mt-1 text-[11px] font-semibold ${isStrike ? 'text-red-700 dark:text-red-400' : 'text-zinc-400 dark:text-zinc-500'}">${escapeHtml(subtitle)}</span>` : ''}
           </div>
-          <span class="shrink-0 w-7 h-7 rounded-full bg-zinc-100 dark:bg-zinc-800 group-hover:bg-brand-600 group-hover:text-white text-zinc-600 flex items-center justify-center transition">
+          <span class="shrink-0 w-7 h-7 rounded-full ${isStrike ? 'bg-red-100 dark:bg-red-900/50 group-hover:bg-red-600 group-hover:text-white text-red-700 dark:text-red-300' : 'bg-zinc-100 dark:bg-zinc-800 group-hover:bg-brand-600 group-hover:text-white text-zinc-600'} flex items-center justify-center transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </span>
         `;
 
-        btn.onclick = () => navigateToNode(branch.targetId, true);
+        btn.onclick = () => {
+          if (isStrike) {
+            handleStrikeBranch(branch);
+          } else {
+            navigateToNode(branch.targetId, true, Boolean(branch.resetStrikes));
+          }
+        };
         elNodeBranches.appendChild(btn);
       });
     }
@@ -1106,6 +1260,7 @@
       // Kanten zeichnen
       nodes.forEach(sourceNode => {
         (sourceNode.branches || []).forEach(branch => {
+          if (branch.strike || !branch.targetId) return;
           const targetNode = chart.nodes[branch.targetId];
           if (!targetNode || targetNode.id === sourceNode.id) return;
 
